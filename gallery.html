@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Ain</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --text-dark: #4a3d59;
+  --lavender: #bfa7ea;
+  --soft-blue: #8ecae6;
+  --soft-green: #a8dadc;
+  --deep-purple: #6a4ea0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Poppins",sans-serif;
+  min-height:100vh;
+  background: linear-gradient(135deg, rgba(216,200,255,0.85), rgba(248,216,200,0.85));
+  color:var(--text-dark);
+  overflow-x:hidden;
+}
+
+/* NAVIGATION */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter:blur(10px);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 50px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  z-index:100;
+}
+nav a{color:var(--deep-purple); text-decoration:none;margin-left:20px;transition:.3s;}
+nav a:hover{color:#8a6dd8;}
+
+/* Logo style */
+nav .logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.5rem; /* slightly smaller for uniformity */
+  color: var(--deep-purple);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+nav .logo i {
+  font-size: 1.3rem;
+  color: var(--deep-purple);
+}
+nav .logo:hover {
+  color: var(--soft-blue);
+  transform: scale(1.05);
+}
+
+/* HEADER */
+header{text-align:center;padding:130px 20px 40px;}
+header h1{font-family:"Playfair Display",serif;font-size:2.8rem;color:var(--deep-purple);margin-bottom:10px;}
+header p{font-size:1.1rem;color:#5a4e6e;}
+
+/* Gallery Grid */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  max-width:1200px;
+  margin:40px auto 60px;
+  padding:0 20px;
+}
+
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  border-radius:35% 25% 40% 20% / 30% 40% 25% 35%;
+  height:250px;
+  transform:translateY(40px);
+  opacity:0;
+  animation:slideUp 1s ease forwards;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  transition:transform 0.4s, box-shadow 0.4s;
+}
+.gallery-item:hover{
+  transform:translateY(-10px) scale(1.05) rotate(-1deg);
+  box-shadow:0 15px 30px rgba(0,0,0,0.25);
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition: transform 0.5s ease;
+}
+.gallery-item:hover img{
+  transform: scale(1.1) rotate(2deg);
+}
+
+/* Slide Up Animation */
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* Back Button */
+.back-btn{
+  display:block;
+  margin:0 auto 40px;
+  padding:12px 28px;
+  background:#ffd6a5;
+  color:var(--text-dark);
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:1.1rem;
+  font-weight:500;
+  transition:0.3s;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.back-btn:hover{
+  background:#ffb97d;
+  transform:scale(1.05);
+}
+
+/* Footer */
+footer{
+  background:var(--deep-purple);
+  text-align:center;
+  color:white;
+  padding:18px;
+  border-radius:20px 20px 0 0;
+  margin-top:auto;
+}
+</style>
+</head>
+<body>
+
+<nav>
+   <div class="logo"><i class="fas fa-leaf"></i> Ain</div>
+  <div>
+    <a href="index.html">Home</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Gallery</h1>
+  <p>Explore my life, projects, and creative expressions ✨</p>
+</header>
+
+<section class="gallery-grid">
+  <!-- Local images -->
+  <div class="gallery-item"><img src="ain91.jpeg" alt="Gallery Image 1"></div>
+  <div class="gallery-item"><img src="ain92.jpeg" alt="Gallery Image 2"></div>
+  <div class="gallery-item"><img src="ain93.jpeg" alt="Gallery Image 3"></div>
+  <div class="gallery-item"><img src="ain94.jpeg" alt="Gallery Image 4"></div>
+  <div class="gallery-item"><img src="ain95.jpeg" alt="Gallery Image 5"></div>
+  <div class="gallery-item"><img src="ain96.jpeg" alt="Gallery Image 6"></div>
+  <div class="gallery-item"><img src="ain97.jpeg" alt="Gallery Image 7"></div>
+  <div class="gallery-item"><img src="ain98.jpeg" alt="Gallery Image 8"></div>
+  <div class="gallery-item"><img src="ain99.jpeg" alt="Gallery Image 9"></div>
+  <div class="gallery-item"><img src="ain100.jpeg" alt="Gallery Image 10"></div>
+  <div class="gallery-item"><img src="ain101.jpeg" alt="Gallery Image 11"></div>
+  <div class="gallery-item"><img src="ain102.jpeg" alt="Gallery Image 12"></div>
+</section>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<footer>© 2025 Ain — Designed with 💜</footer>
+</body>
+</html>

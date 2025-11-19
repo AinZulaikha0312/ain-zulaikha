@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education — Ain</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --text-dark: #4a3d59;
+  --soft-lavender: #bfa7ea;
+  --soft-blue: #8ecae6;
+  --soft-green: #a8dadc;
+  --deep-purple: #6a4ea0;
+  --back-btn-bg: #ffd6a5;
+}
+
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(216,200,255,0.85), rgba(248,216,200,0.85)),
+    url('https://images.unsplash.com/photo-1557682260-96773eb0136f?auto=format&fit=crop&w=1200&q=80')
+    center/cover no-repeat fixed;
+  color: var(--text-dark);
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* NAVIGATION */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(10px);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 50px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  z-index: 100;
+}
+nav a {
+  color: var(--deep-purple);
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: .3s;
+}
+nav a:hover { color: #8a6dd8; }
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 130px 20px 40px;
+}
+header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.8rem;
+  color: var(--deep-purple);
+}
+header p { font-size: 1.1rem; color: #5a4e6e; }
+
+/* TIMELINE */
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 60px auto 20px;
+  padding: 0 20px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: var(--deep-purple);
+  transform: translateX(-50%);
+  border-radius: 4px;
+}
+
+.timeline-item {
+  position: relative;
+  width: 45%;
+  padding: 20px 25px;
+  background: var(--soft-lavender);
+  border-radius: 22px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  margin: 30px 0;
+  opacity: 0;
+  animation: fadeUp 1s ease forwards;
+}
+.timeline-item:nth-child(even) { left: 55%; background: var(--soft-blue); }
+.timeline-item:nth-child(odd) { left: 0; background: var(--soft-lavender); }
+.timeline-item:nth-child(3) { background: var(--soft-green); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Timeline dots */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  width: 20px; height: 20px;
+  background: var(--deep-purple);
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--deep-purple);
+}
+.timeline-item:nth-child(odd)::before { right: -10px; }
+.timeline-item:nth-child(even)::before { left: -10px; }
+
+.timeline-item h3 {
+  font-family: "Playfair Display", serif;
+  margin-bottom: 8px;
+  color: var(--text-dark);
+}
+.timeline-item p {
+  line-height: 1.6;
+  color: var(--text-dark);
+}
+
+/* Back Button */
+.back-btn {
+  display: block;
+  margin: 30px auto 60px;
+  padding: 12px 28px;
+  background: var(--back-btn-bg);
+  color: var(--text-dark);
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1.1rem;
+  font-weight: 500;
+  transition: 0.3s;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+.back-btn:hover {
+  background: #ffb97d;
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  background: var(--deep-purple);
+  color: white;
+  text-align: center;
+  padding: 18px;
+  border-radius: 20px 20px 0 0;
+  margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .timeline-item, .timeline-item:nth-child(even) {
+    width: 90%;
+    left: 0 !important;
+  }
+  .timeline::before { left: 20px; }
+  .timeline-item::before { left: -10px !important; right: auto; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div><i class="fas fa-leaf"></i> Ain</div>
+  <div>
+    <a href="index.html">Home</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Education</h1>
+  <p>My learning journey that shaped my growth ✨</p>
+</header>
+
+<section class="timeline">
+  <div class="timeline-item">
+    <h3>Diploma in Information Management</h3>
+    <p><strong>Universiti Teknologi MARA (UiTM)</strong><br>2023 – Present<br> Diploma in Information Management.</p>
+  </div>
+
+  <div class="timeline-item">
+    <h3>High School</h3>
+    <p><strong>SMK Seri Kampar</strong><br>2018 – 2022<br>Studied accounting, sport science and business.</p>
+  </div>
+
+  <div class="timeline-item">
+    <h3>High School</h3>
+    <p><strong> SK De La Salle </strong><br>2012 – 2017<br>Active in student leadership and arts club activities.</p>
+  </div>
+</section>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<footer>© 2025 Ain — Designed with 💜</footer>
+
+</body>
+</html>

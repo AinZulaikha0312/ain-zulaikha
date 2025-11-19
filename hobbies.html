@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hobbies — Ain</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --text-dark: #4a3d59;
+  --lavender: #bfa7ea;
+  --soft-blue: #8ecae6;
+  --soft-green: #a8dadc;
+  --deep-purple: #6a4ea0;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  font-family:"Poppins",sans-serif;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background: linear-gradient(135deg, rgba(216,200,255,0.85), rgba(248,216,200,0.85)), url('https://images.unsplash.com/photo-1557682260-96773eb0136f?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat fixed;
+  color:var(--text-dark);
+  overflow-x:hidden;
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* NAVIGATION */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter:blur(10px);
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 50px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+  z-index:100;
+}
+nav a{color:var(--deep-purple); text-decoration:none;margin-left:20px;transition:.3s;}
+nav a:hover{color:#8a6dd8;}
+
+/* Logo style - slightly smaller */
+nav .logo {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.5rem; /* slightly smaller */
+  color: var(--deep-purple);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+nav .logo i {
+  font-size: 1.3rem; /* slightly smaller icon */
+  color: var(--deep-purple);
+}
+
+nav .logo:hover {
+  color: var(--soft-blue);
+  transform: scale(1.05);
+}
+
+/* HEADER */
+header{text-align:center;padding:130px 20px 40px;}
+header h1{font-family:"Playfair Display",serif;font-size:2.8rem;color:var(--deep-purple);margin-bottom:10px;}
+header p{font-size:1.1rem;color:#5a4e6e;}
+
+/* Hobbies grid */
+.hobbies-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+  max-width:1000px;
+  margin:40px auto 60px;
+  padding:0 20px;
+  flex-grow:1;
+}
+
+/* Hobby card with image */
+.hobby-card{
+  position:relative;
+  border-radius:50% 20% 50% 20% / 30% 50% 20% 50%;
+  overflow:hidden;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  color:white;
+  text-align:center;
+  height:320px;
+  transform:translateY(40px);
+  opacity:0;
+  animation:slideUp 1s ease forwards;
+  transition:transform 0.3s, box-shadow 0.3s;
+  background-size:cover;
+  background-position:center;
+}
+.hobby-card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 15px 30px rgba(0,0,0,0.25);
+}
+.hobby-card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.25);
+}
+
+/* Text overlay */
+.hobby-card-content{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  z-index:1;
+}
+.hobby-card h3{font-family:"Playfair Display",serif;font-size:1.5rem;margin-bottom:8px;}
+.hobby-card p{font-size:1rem;line-height:1.4;text-align:center;}
+
+/* Animation delay */
+.hobby-card:nth-child(1){animation-delay:0.3s;}
+.hobby-card:nth-child(2){animation-delay:0.6s;}
+.hobby-card:nth-child(3){animation-delay:0.9s;}
+
+/* Back button */
+.back-btn{
+  display:block;
+  margin:0 auto 40px;
+  padding:12px 28px;
+  background:#ffd6a5;
+  color:var(--text-dark);
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  font-size:1.1rem;
+  font-weight:500;
+  transition:.3s;
+  box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+.back-btn:hover{
+  background:#ffb97d;
+  transform:scale(1.05);
+}
+
+/* Footer */
+footer{
+  background:var(--deep-purple);
+  text-align:center;
+  color:white;
+  padding:18px;
+  border-radius:20px 20px 0 0;
+  margin-top:auto;
+}
+
+@keyframes slideUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo"><i class="fas fa-leaf"></i> Ain</div>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="skills.html">Skills</a>
+    <a href="experience.html">Experience</a>
+    <a href="hobbies.html">Hobbies</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Hobbies</h1>
+  <p>What I enjoy doing outside of work ✨</p>
+</header>
+
+<section class="hobbies-grid">
+  <div class="hobby-card" style="background-image:url('https://i.pinimg.com/736x/58/8c/02/588c0278951188ac491c74ed9db1004d.jpg');">
+    <div class="hobby-card-content">
+      <h3>Writing</h3>
+      <p>Expressing creativity through stories and notes.</p>
+    </div>
+  </div>
+  <div class="hobby-card" style="background-image:url('https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=800&q=80');">
+    <div class="hobby-card-content">
+      <h3>Reading</h3>
+      <p>Exploring books on storytelling, personal growth, and psychology.</p>
+    </div>
+  </div>
+  <div class="hobby-card" style="background-image:url('https://i.pinimg.com/736x/d9/ab/4a/d9ab4a781301ffc46b392f778fe424e7.jpg');">
+    <div class="hobby-card-content">
+      <h3>Drawing</h3>
+      <p>Creating aesthetic art, UI icons, and pastel drawings</p>
+    </div>
+  </div>
+</section>
+
+<button class="back-btn" onclick="history.back()">← Back</button>
+
+<footer>© 2025 Ain — Designed with 💜</footer>
+</body>
+</html>
